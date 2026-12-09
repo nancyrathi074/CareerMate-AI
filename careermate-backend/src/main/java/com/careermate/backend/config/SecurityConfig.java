@@ -79,6 +79,14 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                     .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                     .requestMatchers("/api/auth/**").permitAll()
+
+                    // Guest and logged-in users can analyze resumes
+                    .requestMatchers(
+                            HttpMethod.POST,
+                            "/api/resume/analyze"
+                    ).permitAll()
+
+                    // All remaining endpoints require authentication
                     .anyRequest().authenticated()
             )
             .addFilterBefore(

@@ -7,6 +7,7 @@ import {
   FaRoad,
   FaArrowRight,
   FaSignOutAlt,
+  FaUser,
 } from "react-icons/fa";
 
 const cards = [
@@ -43,14 +44,21 @@ const cards = [
 function Dashboard() {
   const navigate = useNavigate();
 
-  const user = JSON.parse(
-    sessionStorage.getItem("authUser") || "{}"
-  );
+  const token = sessionStorage.getItem("authToken");
+  const isLoggedIn = Boolean(token);
+
+  let user = {};
+
+  try {
+    user = JSON.parse(sessionStorage.getItem("authUser") || "{}");
+  } catch {
+    user = {};
+  }
 
   const handleLogout = () => {
     sessionStorage.removeItem("authToken");
     sessionStorage.removeItem("authUser");
-    navigate("/login", { replace: true });
+    navigate("/", { replace: true });
   };
 
   return (
@@ -68,18 +76,29 @@ function Dashboard() {
             </h1>
 
             <p className="max-w-2xl text-lg leading-8 text-[#777481]">
-              Welcome back{user.name ? `, ${user.name}` : ""}!
-              {" "}Choose a tool to continue working on your career goals.
+              {isLoggedIn
+                ? `Welcome back${user.name ? `, ${user.name}` : ""}! Choose a tool to continue your career journey.`
+                : "Welcome to CareerMate AI! Explore our career tools and take the next step in your professional journey."}
             </p>
           </div>
 
-          <button
-            onClick={handleLogout}
-            className="flex items-center gap-2 rounded-lg border border-[#e9e7ed] px-5 py-3 text-sm font-semibold text-[#82739e] transition hover:bg-[#f7f6f9]"
-          >
-            <FaSignOutAlt />
-            Logout
-          </button>
+          {isLoggedIn ? (
+            <button
+              onClick={handleLogout}
+              className="flex items-center gap-2 rounded-lg border border-[#e9e7ed] px-5 py-3 text-sm font-semibold text-[#82739e] transition hover:bg-[#f7f6f9]"
+            >
+              <FaSignOutAlt />
+              Logout
+            </button>
+          ) : (
+            <Link
+              to="/login"
+              className="flex items-center gap-2 rounded-lg border border-[#e9e7ed] px-5 py-3 text-sm font-semibold text-[#82739e] transition hover:bg-[#f7f6f9]"
+            >
+              <FaUser />
+              Optional Login
+            </Link>
+          )}
         </div>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -114,6 +133,7 @@ function Dashboard() {
             </Link>
           ))}
         </div>
+
       </section>
     </main>
   );
