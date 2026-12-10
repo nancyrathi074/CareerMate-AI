@@ -332,5 +332,5 @@ A formal open-source license can be added if the project is intended for public 
 ---
 
 <p align="center">
-  ⭐ If you find CareerMate AI useful, consider starring this repository!
+   If you find CareerMate AI useful, consider starring this repository!
 </p>
