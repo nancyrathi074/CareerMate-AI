@@ -22,7 +22,7 @@ Built using React.js, Java Spring Boot, MongoDB Atlas, and Groq AI, CareerMate A
 
 ---
 <p align="center">
-  <img src="screenshot/demo.gif" width="40%" alt="Demo of the app">
+  <img src="screenshot/demo.gif" width="70%" alt="Demo of the app">
 </p>
 
 ##  Problem Statement
